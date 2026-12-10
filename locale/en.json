@@ -1,0 +1,6 @@
+{
+  "meta": {
+    "title": "Token speed pill",
+    "description": "Shows a tokens-per-second pill to the left of the model selector in the composer toolbar. The rate is estimated from streamed text (about 4 characters per token); the pill is always visible and shows the session average speed while nothing is generating."
+  }
+}
