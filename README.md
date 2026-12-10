@@ -16,6 +16,10 @@ The rate is an estimate, not a provider measurement:
 - Tokens are estimated from streamed text at about 4 characters per token.
 - When a message carries exact provider usage (`outputTokens`) mid-stream, that value is used instead.
 
+## Screenshot
+
+![Speed pill in the composer tool row, streaming at 149 tok/s with its sparkline](docs/screenshots/speed-pill.png)
+
 ## Install
 
 The plugin is a DSH bundle layer. It is declared in `package.json` and `cordis.patch.yml`
