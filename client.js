@@ -3,7 +3,7 @@
  * row, just left of the model selector. It is always visible — tracking the
  * live rate while an assistant response streams, holding the last rate
  * through brief pauses between steps, and showing the session average at
- * true idle.
+ * true idle. Styled as a rounded chip in the Claude skin's accent color.
  *
  * The pill estimates generated tokens from the running assistant chat node
  * (about 4 characters per token, mirroring the dsh-token-meter heuristic),
@@ -109,20 +109,28 @@ window.__ModuleLoader__.load({
       }, ...children)
     }
 
+    // Claude-skin-compatible chip: a fully rounded hairline chip that picks
+    // up the skin's terracotta accent while generating and fades to a muted
+    // label at idle. Every color is a theme token with a static fallback, so
+    // the pill follows whichever skin/tone is active.
+    const ACCENT = 'var(--dsh-tone-accent, var(--dsw-alias-brand-primary, #d97757))'
+    const MUTED = 'var(--dsw-alias-label-tertiary, var(--dsw-alias-label-secondary, #6e6a60))'
     const anchorStyle = {
       display: 'inline-flex',
       alignItems: 'center',
       boxSizing: 'border-box',
-      gap: 8,
+      gap: 6,
       minWidth: 0,
       maxWidth: '100%',
-      padding: '3px 10px',
-      borderRadius: 'var(--dsw-radius-sm, 6px)',
-      color: 'var(--dsw-alias-state-success-primary, var(--dsw-alias-state-success-secondary, #22c55e))',
-      fontSize: 'calc(var(--dsh-content-font-size-secondary, 13px) + 2px)',
-      lineHeight: 'calc(20px + var(--dsh-content-font-delta-secondary, 0px))',
+      height: 24,
+      padding: '0 9px',
+      borderRadius: 999,
+      border: '1px solid var(--dsw-alias-border-l1, rgba(127, 127, 127, .28))',
+      fontSize: 'var(--dsh-content-font-size-secondary, 13px)',
+      lineHeight: 1,
       fontVariantNumeric: 'tabular-nums',
       whiteSpace: 'nowrap',
+      transition: 'color 160ms ease, background-color 160ms ease',
     }
     const labelStyle = { minWidth: 0, overflow: 'hidden', textOverflow: 'ellipsis' }
 
@@ -242,7 +250,18 @@ window.__ModuleLoader__.load({
         tps = sess.ms > 0 ? sess.tokens / (sess.ms / 1000) : 0
       }
 
-      return h('span', { style: anchorStyle, title: t('pill.title') },
+      // Active while generating or holding through a pause; muted at idle.
+      const active = running || st.gapSince !== null
+      return h('span', {
+        style: {
+          ...anchorStyle,
+          color: active ? ACCENT : MUTED,
+          backgroundColor: active
+            ? 'color-mix(in srgb, var(--dsh-tone-accent, #d97757) 10%, transparent)'
+            : 'transparent',
+        },
+        title: t('pill.title'),
+      },
         h(Sparkline, { history: stateRef.current.history }),
         h('span', { style: labelStyle }, t('pill.speed', { tps: formatTps(tps) })),
       )
