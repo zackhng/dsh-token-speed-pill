@@ -22,12 +22,13 @@ The rate is an estimate, not a provider measurement:
 
 ## Install
 
-The plugin is a DSH bundle layer. It is declared in `package.json` and `cordis.patch.yml`
-(`id: token-speed-pill`, `name: @local/token-speed-pill`).
-
-1. Copy the folder into your DSH bundle/plugin location, or into a profile's `node_modules`, the same way
-   other `@local/*` bundles are installed.
-2. Restart DSH Desktop. The pill appears in the composer tool row.
+1. In DSH, open **Plugins** and choose **Add plugin**.
+2. Paste this address and select **Install**:
+   ```
+   github:zackhng/dsh-token-speed-pill
+   ```
+3. Turn the plugin on when the install finishes. The pill appears in the composer tool row. If it doesn't,
+   restart DSH Desktop.
 
 ## Files
 
@@ -39,7 +40,12 @@ The plugin is a DSH bundle layer. It is declared in `package.json` and `cordis.p
 | `package.json` | Package metadata and DSH client/bundle settings |
 | `locale/en.json`, `locale/zh.json` | Metadata strings |
 | `icon.svg` | Plugin icon |
+| `LICENSE` | MIT license text |
 
 ## Status
 
 Written against DSH 0.2.2-rc.5. Not yet verified across other DSH versions.
+
+## License
+
+[MIT](LICENSE)
